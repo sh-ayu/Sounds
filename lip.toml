@@ -1,0 +1,22 @@
+format = 4
+id = "github.com/sh-ayu/Sounds"
+version = "1.0.0"
+
+[info]
+name = "Sounds"
+description = "Adds subtle vanilla-sound feedback for hotbar changes, inventory, drops, chat, typing, and status effects in Minecraft Bedrock."
+tags = ["client", "audio", "utility"]
+logo = "https://raw.githubusercontent.com/sh-ayu/Sounds/main/assets/icon.png"
+
+[[variants.""]]
+side = "client"
+platform = "win-x64"
+preserve = ["mods/Sounds/config/"]
+
+[variants."".deps]
+"github.com/LiteLDev/LeviLamina#client" = "26.60.*"
+
+[[variants."".assets]]
+type = "zip"
+urls = ["https://{{id}}/releases/download/v{{version}}/Sounds-client-windows-x64.zip"]
+place = [{ src = "Sounds/", dest = "mods/Sounds/" }]

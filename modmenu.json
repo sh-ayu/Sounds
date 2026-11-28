@@ -1,0 +1,329 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AFAlimru/ModMenuBE/main/schema/modmenu.schema.json",
+  "authors": [
+    "sh-ayu"
+  ],
+  "license": "MIT",
+  "icon": "icon.png",
+  "badges": [
+    "client"
+  ],
+  "lip": "github.com/sh-ayu/Sounds",
+  "links": {
+    "source": "https://github.com/sh-ayu/Sounds"
+  },
+  "config": {
+    "files": [
+      {
+        "path": "config/config.json",
+        "hidden": [
+          "version"
+        ],
+        "listedOnly": true,
+        "restartRequired": false,
+        "sections": [
+          {
+            "title": {
+              "en_US": "General",
+              "ja_JP": "全般"
+            },
+            "options": [
+              {
+                "key": "enabled",
+                "label": {
+                  "en_US": "Enabled",
+                  "ja_JP": "有効"
+                },
+                "description": {
+                  "en_US": "Play Sounds feedback. Turning this off silences every category.",
+                  "ja_JP": "Sounds のフィードバック音を鳴らします。オフにするとすべてのカテゴリが無音になります。"
+                }
+              },
+              {
+                "key": "masterVolume",
+                "label": {
+                  "en_US": "Master volume",
+                  "ja_JP": "全体の音量"
+                },
+                "description": {
+                  "en_US": "Multiplies every category. 1.0 is the default level; values are clamped to 0-2.",
+                  "ja_JP": "各カテゴリの音量にかかります。1.0 が標準で、0〜2 の範囲に補正されます。"
+                },
+                "min": 0,
+                "max": 2,
+                "step": 0.05,
+                "format": "%.2f"
+              },
+              {
+                "key": "pitchJitter",
+                "label": {
+                  "en_US": "Pitch variation",
+                  "ja_JP": "音程のばらつき"
+                },
+                "description": {
+                  "en_US": "Random pitch shift of up to +/- this amount so repeated sounds do not feel robotic. Clamped to 0-0.2.",
+                  "ja_JP": "同じ音が繰り返しても機械的に聞こえないよう、音程を±この値までずらします。0〜0.2 の範囲に補正されます。"
+                },
+                "min": 0,
+                "max": 0.2,
+                "step": 0.01,
+                "format": "%.2f"
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Hotbar",
+              "ja_JP": "ホットバー"
+            },
+            "options": [
+              {
+                "key": "categories.hotbar.enabled",
+                "label": {
+                  "en_US": "Hotbar sounds",
+                  "ja_JP": "ホットバーの音"
+                }
+              },
+              {
+                "key": "categories.hotbar.volume",
+                "label": {
+                  "en_US": "Hotbar volume",
+                  "ja_JP": "ホットバーの音量"
+                },
+                "min": 0,
+                "max": 2,
+                "step": 0.05,
+                "format": "%.2f"
+              },
+              {
+                "key": "hotbarPitchBySlot",
+                "label": {
+                  "en_US": "Pitch rises with slot",
+                  "ja_JP": "スロットが右になると音程を上げる"
+                },
+                "description": {
+                  "en_US": "Each hotbar slot is a little higher than the last, like a scale.",
+                  "ja_JP": "ホットバーのスロットが右の方に行くにつれ、少しずつ音程が上がります。"
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Screens",
+              "ja_JP": "画面"
+            },
+            "options": [
+              {
+                "key": "categories.screen.enabled",
+                "label": {
+                  "en_US": "Screen sounds",
+                  "ja_JP": "画面の開閉音"
+                },
+                "description": {
+                  "en_US": "Inventory, chest, barrel, shulker, and other container screens.",
+                  "ja_JP": "インベントリ、チェスト、バレル、シュルカーなどの画面です。"
+                }
+              },
+              {
+                "key": "categories.screen.volume",
+                "label": {
+                  "en_US": "Screen volume",
+                  "ja_JP": "画面音の音量"
+                },
+                "min": 0,
+                "max": 2,
+                "step": 0.05,
+                "format": "%.2f"
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Inventory",
+              "ja_JP": "インベントリ"
+            },
+            "options": [
+              {
+                "key": "categories.inventory.enabled",
+                "label": {
+                  "en_US": "Inventory sounds",
+                  "ja_JP": "アイテム操作の音"
+                },
+                "description": {
+                  "en_US": "Picking up and placing items, quick-move, and offhand swap. The sound depends on the item: wood, stone, metal, gems, glass, wool, plants, tools, and so on.",
+                  "ja_JP": "アイテムの取り出し・詰め込み、クイックムーブ、オフハンド入れ替えです。木・石・金属・宝石・ガラス・羊毛・植物・道具など、アイテムによって音が変わります。"
+                }
+              },
+              {
+                "key": "categories.inventory.volume",
+                "label": {
+                  "en_US": "Inventory volume",
+                  "ja_JP": "アイテム操作の音量"
+                },
+                "min": 0,
+                "max": 2,
+                "step": 0.05,
+                "format": "%.2f"
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Drops",
+              "ja_JP": "アイテムの捨て"
+            },
+            "options": [
+              {
+                "key": "categories.drop.enabled",
+                "label": {
+                  "en_US": "Drop sounds",
+                  "ja_JP": "アイテムを捨てたときの音"
+                }
+              },
+              {
+                "key": "categories.drop.volume",
+                "label": {
+                  "en_US": "Drop volume",
+                  "ja_JP": "捨て音の音量"
+                },
+                "min": 0,
+                "max": 2,
+                "step": 0.05,
+                "format": "%.2f"
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Chat",
+              "ja_JP": "チャット"
+            },
+            "options": [
+              {
+                "key": "categories.chat.enabled",
+                "label": {
+                  "en_US": "Chat sounds",
+                  "ja_JP": "チャットの音"
+                },
+                "description": {
+                  "en_US": "Opening and closing chat, and sending a message or command.",
+                  "ja_JP": "チャットを開いた・閉じたときと、メッセージやコマンドを送信したときの音です。"
+                }
+              },
+              {
+                "key": "categories.chat.volume",
+                "label": {
+                  "en_US": "Chat volume",
+                  "ja_JP": "チャット音の音量"
+                },
+                "min": 0,
+                "max": 2,
+                "step": 0.05,
+                "format": "%.2f"
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Typing",
+              "ja_JP": "キー入力"
+            },
+            "options": [
+              {
+                "key": "categories.typing.enabled",
+                "label": {
+                  "en_US": "Typing sounds",
+                  "ja_JP": "キー入力の音"
+                },
+                "description": {
+                  "en_US": "A soft click for each character and backspace in chat, signs, anvils, and books.",
+                  "ja_JP": "チャット・看板・金床・本などで、文字入力と後ろ消去ごとに小さなクリック音を鳴らします。"
+                }
+              },
+              {
+                "key": "categories.typing.volume",
+                "label": {
+                  "en_US": "Typing volume",
+                  "ja_JP": "キー入力音の音量"
+                },
+                "min": 0,
+                "max": 2,
+                "step": 0.05,
+                "format": "%.2f"
+              },
+              {
+                "key": "typingMinIntervalMs",
+                "label": {
+                  "en_US": "Typing minimum interval (ms)",
+                  "ja_JP": "キー入力音の最小間隔 (ms)"
+                },
+                "description": {
+                  "en_US": "Fast typing is throttled to one click per interval so the sound does not machine-gun. Clamped to 0-1000; 0 disables the throttle.",
+                  "ja_JP": "速く打ってもクリック音が連射されないよう、この間隔で間引きます。0〜1000 の範囲に補正され、0 で制限なしになります。"
+                },
+                "min": 0,
+                "max": 1000,
+                "step": 5,
+                "format": "%d ms"
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Effects",
+              "ja_JP": "ステータス効果"
+            },
+            "options": [
+              {
+                "key": "categories.effects.enabled",
+                "label": {
+                  "en_US": "Effect sounds",
+                  "ja_JP": "ステータス効果の音"
+                },
+                "description": {
+                  "en_US": "When the local player gains or loses a status effect.",
+                  "ja_JP": "自分にステータス効果が付いた・消えたときの音です。"
+                }
+              },
+              {
+                "key": "categories.effects.volume",
+                "label": {
+                  "en_US": "Effect volume",
+                  "ja_JP": "ステータス効果音の音量"
+                },
+                "min": 0,
+                "max": 2,
+                "step": 0.05,
+                "format": "%.2f"
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Global item throttle",
+              "ja_JP": "アイテム操作の間隔"
+            },
+            "options": [
+              {
+                "key": "inventoryMinIntervalMs",
+                "label": {
+                  "en_US": "Inventory & drop minimum interval (ms)",
+                  "ja_JP": "アイテム操作・捨ての最小間隔 (ms)"
+                },
+                "description": {
+                  "en_US": "Rapidly moving a stack of items only plays one sound per interval. Clamped to 0-1000; 0 disables the throttle.",
+                  "ja_JP": "アイテムを連続で動かしても、この間隔ごとに 1 回だけ鳴らします。0〜1000 の範囲に補正され、0 で制限なしになります。"
+                },
+                "min": 0,
+                "max": 1000,
+                "step": 5,
+                "format": "%d ms"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
