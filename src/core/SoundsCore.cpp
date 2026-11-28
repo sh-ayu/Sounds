@@ -6,8 +6,10 @@
 // This file is pure ASCII on purpose: the project builds with a non-UTF-8 MSVC code page.
 
 #include "SoundsCore.hpp"
+#include "ItemSounds.hpp"
 
 #include <algorithm>
+#include <set>
 #include <array>
 #include <cmath>
 #include <nlohmann/json.hpp>
@@ -282,7 +284,7 @@ SoundProfile pickupProfileFor(ItemKind kind) {
 
 SoundProfile placeProfileFor(ItemKind kind) {
     auto p  = pickupProfileFor(kind);
-    p.name  = "random.pop";
+    if (kind == ItemKind::Generic) p.name = "random.click";
     p.pitch = p.pitch * 0.92f;
     return p;
 }
@@ -297,6 +299,13 @@ int rateLimitFor(Category c, Config const& cfg) {
     case Category::Typing: return cfg.typingMinIntervalMs;
     default: return 0;
     }
+}
+
+// The item's own sound (see ItemSounds.cpp), with the event's pitch factor applied.
+std::optional<SoundProfile> fromItem(std::string_view itemId, float pitchFactor) {
+    auto const sound = itemSound(itemId);
+    if (sound.name.empty()) return std::nullopt;
+    return SoundProfile{sound.name, sound.base, sound.pitch * pitchFactor};
 }
 
 float pitchForHotbarSlot(int slot) { return 1.0f + 0.05f * static_cast<float>(std::clamp(slot, 0, 8)); }
@@ -486,24 +495,35 @@ std::optional<SoundRequest> SoundPlanner::plan(UiEvent event, EventContext const
     SoundProfile profile{};
     switch (event) {
     case UiEvent::HotbarSelect:
-        profile = {"random.click", 0.25f, mConfig.hotbarPitchBySlot ? pitchForHotbarSlot(ctx.slot) : 1.0f};
+    {
+        float const slotPitch = mConfig.hotbarPitchBySlot ? pitchForHotbarSlot(ctx.slot) : 1.0f;
+        if (auto item = fromItem(ctx.itemId, slotPitch)) {
+            profile      = *item;
+            profile.base = profile.base * 0.8f;
+        } else {
+            profile = {"random.click", 0.25f, slotPitch};
+        }
         break;
+    }
     case UiEvent::InventoryOpen: profile = {"random.pop2", 0.30f, 1.00f}; break;
     case UiEvent::InventoryClose: profile = {"random.pop2", 0.30f, 0.90f}; break;
     case UiEvent::ContainerOpen: profile = {"random.chestopen", 0.35f, 1.00f}; break;
     case UiEvent::ContainerClose: profile = {"random.chestclosed", 0.35f, 1.00f}; break;
-    case UiEvent::SlotPickup: profile = pickupProfileFor(kind); break;
-    case UiEvent::SlotPlace: profile = placeProfileFor(kind); break;
+    case UiEvent::SlotPickup:
+        profile = fromItem(ctx.itemId, 1.08f).value_or(pickupProfileFor(kind));
+        break;
+    case UiEvent::SlotPlace:
+        profile = fromItem(ctx.itemId, 0.95f).value_or(placeProfileFor(kind));
+        break;
     case UiEvent::SlotQuickMove: {
-        profile       = placeProfileFor(kind);
+        profile       = fromItem(ctx.itemId, 1.0f).value_or(placeProfileFor(kind));
         profile.pitch = profile.pitch + 0.08f;
         profile.base  = std::min(profile.base, 0.32f);
         break;
     }
-    case UiEvent::ItemDrop: profile = {"random.pop", 0.28f, 0.85f}; break;
+    case UiEvent::ItemDrop: profile = fromItem(ctx.itemId, 0.85f).value_or(SoundProfile{"random.pop", 0.28f, 0.85f}); break;
     case UiEvent::OffhandSwap:
-        profile = kind == ItemKind::Armor ? SoundProfile{"armor.equip_generic", 0.28f, 1.30f}
-                                          : SoundProfile{"random.pop2", 0.28f, 1.35f};
+        profile = fromItem(ctx.itemId, 1.1f).value_or(SoundProfile{"random.pop2", 0.28f, 1.35f});
         break;
     case UiEvent::ChatOpen: profile = {"random.pop", 0.25f, 1.00f}; break;
     case UiEvent::ChatClose: profile = {"random.pop", 0.25f, 0.90f}; break;
@@ -527,37 +547,26 @@ std::optional<SoundRequest> SoundPlanner::plan(UiEvent event, EventContext const
     return SoundRequest{std::string(profile.name), volume, pitch};
 }
 
-std::array<std::string_view, 64> const& SoundPlanner::knownSoundNames(std::size_t* count) {
-    // Every name plan() can return: the fixed per-event sounds plus every per-kind slot sound.
-    static constexpr std::array<std::string_view, 64> kNames{{
-        "random.click",          // HotbarSelect, KeyTyped, Backspace
-        "random.pop",            // SlotPlace, ItemDrop, ChatOpen, ChatClose
-        "random.pop2",           // SlotPickup/Place (Generic), InventoryOpen/Close, OffhandSwap
-        "random.orb",            // MessageSent
-        "random.chestopen",      // ContainerOpen
-        "random.chestclosed",    // ContainerClose
-        "random.levelup",        // EffectAdded
-        "note.chime",            // EffectRemoved
-        "note.pling",            // SlotPickup (Gem)
-        "note.iron_xylophone",   // SlotPickup (Metal)
-        "note.hat",              // SlotPickup (Weapon)
-        "armor.equip_generic",   // OffhandSwap (Armor)
-        "armor.equip_leather",   // SlotPickup (Armor)
-        "item.book.page_turn",   // SlotPickup (Paper)
-        "dig.wood",              // SlotPickup (Wood, Tool)
-        "dig.stone",             // SlotPickup (Stone)
-        "dig.gravel",            // SlotPickup (Dirt)
-        "dig.grass",             // SlotPickup (Plant)
-        "dig.cloth",             // SlotPickup (Wool)
-        "random.glass",          // SlotPickup (Glass, Potion)
-        "bucket.fill_water",     // SlotPickup (Bucket)
-        "random.burp",           // SlotPickup (Food)
-    }};
-    static_assert(kNames.size() == 64, "knownSoundNames has a fixed capacity of 64");
-    std::size_t n = 0;
-    while (n < kNames.size() && !kNames[n].empty()) ++n; // trailing slots are reserved, not sounds
+std::array<std::string_view, 256> const& SoundPlanner::knownSoundNames(std::size_t* count) {
+    // Every name plan() can return: the fixed per-event sounds, the per-kind fallbacks and every
+    // per-item sound. Trailing slots stay empty.
+    static std::size_t n = 0;
+    static std::array<std::string_view, 256> const names = [] {
+        std::set<std::string_view> all{"random.click", "random.pop", "random.pop2", "random.orb", "random.chestopen",
+                                       "random.chestclosed", "random.levelup", "note.chime"};
+        for (int k = 0; k < static_cast<int>(ItemKind::Count); ++k) {
+            all.insert(pickupProfileFor(static_cast<ItemKind>(k)).name);
+            all.insert(placeProfileFor(static_cast<ItemKind>(k)).name);
+        }
+        for (auto const name : itemSoundNames()) all.insert(name);
+        std::array<std::string_view, 256> out{};
+        for (auto const name : all) {
+            if (n < out.size()) out[n++] = name;
+        }
+        return out;
+    }();
     if (count) *count = n;
-    return kNames;
+    return names;
 }
 
 } // namespace sounds

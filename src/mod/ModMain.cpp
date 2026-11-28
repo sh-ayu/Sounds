@@ -109,6 +109,8 @@ private:
     int mLastSlot = -1;
     Screen mLastScreen = Screen::None;
     std::set<uint> mLastEffects;
+    std::string mLastCursorItem;
+    int mLastCursorCount = 0;
 
     bool mFrameHook = false;
     bool mPacketHook = false;
@@ -342,12 +344,31 @@ void Mod::onFrame() {
     std::set<uint> effects;
     for (auto const& effect : local->getAllEffects()) effects.insert(effect.mId);
 
+    // The item held on the mouse cursor in any container screen (PlayerUISlot::CursorSelected).
+    auto const& cursorStack = local->mPlayerUIContainer->getItem(0);
+    std::string cursorItem = itemId(cursorStack);
+    int const cursorCount = cursorItem.empty() ? 0 : static_cast<int>(cursorStack.mCount);
+    std::string const previousCursorItem = std::exchange(mLastCursorItem, cursorItem);
+    int const previousCursorCount = std::exchange(mLastCursorCount, cursorCount);
+
     int const previousSlot = std::exchange(mLastSlot, slot);
     auto const previousScreen = std::exchange(mLastScreen, screen);
     mLastEffects.swap(effects);
     if (!samePlayer) return;
 
     for (auto const& event : pending) play(*sound, event.event, event.observedAt, event.item);
+    // Cursor changes: taking an item onto it, putting it (or part of it) down, swapping.
+    if (previousCursorItem.empty() && !cursorItem.empty()) {
+        play(*sound, UiEvent::SlotPickup, now, cursorItem);
+    } else if (!previousCursorItem.empty() && cursorItem.empty()) {
+        play(*sound, UiEvent::SlotPlace, now, previousCursorItem);
+    } else if (previousCursorItem != cursorItem) {
+        play(*sound, UiEvent::SlotPickup, now, cursorItem);
+    } else if (cursorCount < previousCursorCount) {
+        play(*sound, UiEvent::SlotPlace, now, cursorItem);
+    } else if (cursorCount > previousCursorCount) {
+        play(*sound, UiEvent::SlotPickup, now, cursorItem);
+    }
     if (slot != previousSlot && slot >= 0 && slot < 9) {
         play(*sound, UiEvent::HotbarSelect, now, itemId(local->getSelectedItem()), slot);
     }

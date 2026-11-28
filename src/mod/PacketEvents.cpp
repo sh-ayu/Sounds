@@ -20,7 +20,7 @@ namespace {
 using Container = ContainerEnumName;
 namespace Action = ItemStackRequestCereal;
 
-std::string readSlot(Action::SlotInfoData const& slot) {
+std::string readSlot(Action::SlotInfoData const& slot, Action::SlotInfoData const& expectedStack) {
     auto const client = ll::service::getClientInstance();
     auto* const player = client ? client->getLocalPlayer() : nullptr;
     if (!player) return {};
@@ -46,19 +46,27 @@ std::string readSlot(Action::SlotInfoData const& slot) {
         break;
     }
     // The client may have moved the stack before sending the request.
-    if (item && item->mNetIdVariant.get() == slot.mNetIdVariant.get()) return itemId(*item);
+    if (item && item->mNetIdVariant.get() == expectedStack.mNetIdVariant.get()) return itemId(*item);
     return {};
 }
 
+std::string readSlot(Action::SlotInfoData const& slot) {
+    return readSlot(slot, slot);
+}
+
+std::string readTransferredItem(Action::SlotInfoData const& source, Action::SlotInfoData const& destination) {
+    auto item = readSlot(source);
+    if (item.empty()) item = readSlot(destination, source);
+    return item;
+}
+
+// Pick-up and place sounds come from watching the cursor slot every frame (ModMain.cpp), which
+// covers every container screen. Requests only add offhand swaps, which never touch the cursor.
 void observeTransfer(Action::SlotInfoData const& source, Action::SlotInfoData const& destination, bool swap) {
     auto const from = source.mFullContainerName.get().mName;
     auto const to = destination.mFullContainerName.get().mName;
     if (swap && (from == Container::OffhandContainer || to == Container::OffhandContainer)) {
-        queueEvent(UiEvent::OffhandSwap, readSlot(source));
-    } else if (from == Container::CursorContainer && to != Container::CursorContainer) {
-        queueEvent(swap ? UiEvent::SlotPickup : UiEvent::SlotPlace, readSlot(swap ? destination : source));
-    } else if (to == Container::CursorContainer && from != Container::CursorContainer) {
-        queueEvent(UiEvent::SlotPickup, readSlot(source));
+        queueEvent(UiEvent::OffhandSwap, readTransferredItem(source, destination));
     }
 }
 

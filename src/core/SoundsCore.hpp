@@ -109,7 +109,7 @@ public:
     std::optional<SoundRequest> plan(UiEvent event, EventContext const& ctx, std::uint64_t nowMs);
 
     // Every sound name the planner can emit (for startup validation / README).
-    static std::array<std::string_view, 64> const& knownSoundNames(std::size_t* count);
+    static std::array<std::string_view, 256> const& knownSoundNames(std::size_t* count);
 
 private:
     Config                                                               mConfig;

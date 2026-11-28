@@ -12,33 +12,28 @@ Each event has its own quiet vanilla sound, and every category can be turned off
 
 | Event | Category | Sound |
 | --- | --- | --- |
-| Hotbar slot changed (scroll wheel or number keys) | Hotbar | `random.click`, pitch rises with the slot |
+| Hotbar slot changed (scroll wheel or number keys) | Hotbar | The selected item's own sound (a click for an empty slot); pitch rises with the slot |
 | Inventory / player screen opened or closed | Screens | `random.pop2` |
 | Chest, barrel, shulker box, furnace, and other container screens | Screens | `random.chestopen` / `random.chestclosed` |
-| Take an item onto the cursor | Inventory | Material sound (see below) |
-| Place an item on the cursor's slot, or move a stack with shift-click or quick move | Inventory | `random.pop`, material-dependent pitch |
-| Swap an item with the offhand | Inventory | `random.pop2`, or `armor.equip_generic` for armor |
-| Drop an item | Drops | `random.pop` |
+| Take an item onto the cursor, put it (or part of it) down, swap it | Inventory | The item's own sound (see below) |
+| Move a stack with shift-click or quick move | Inventory | The item's own sound |
+| Swap an item with the offhand | Inventory | The item's own sound |
+| Drop an item | Drops | The item's own sound (`random.pop` when the item is unknown) |
 | Open / close chat | Chat | `random.pop` |
 | Send a chat message or a command | Chat | `random.orb` |
 | Type a character / backspace | Typing | `random.click`, a different pitch for each |
 | Status effect gained / lost | Effects | `random.levelup` / `note.chime` |
 
-The container list covers small and large chests, ender chests, barrels, shulker boxes, furnaces, blast furnaces, smokers, hoppers, dispensers and droppers, brewing stands, beacons, enchanting tables, anvils, smithing tables, looms, grindstones, cartography tables, stonecutters, crafters, horses, villagers and wandering traders, crafting tables, and data-driven container screens.
+The container list covers small and large chests, ender chests, barrels, shulker boxes, furnaces, blast furnaces, smokers, hoppers, dispensers and droppers, brewing stands, beacons, enchanting tables, anvils, smithing tables, looms, grindstones, cartography tables, stonecutters, crafters, horses, villagers and wandering traders, crafting tables, and data-driven container screens. Taking and placing items is detected by watching the item on your cursor, so it works in every container screen, including creative and crafting.
 
-Take sounds depend on the item, so moving a sword, a block of iron, and a flower all sound different. Sounds are grouped by material:
+Every item makes its own sound:
 
-- wood and plants: `dig.wood` (crafting tables, chests, boats, and signs use it too), `dig.grass`
-- stone and soil: `dig.stone`, `dig.gravel`
-- metal: `note.iron_xylophone`; gems and ores: `note.pling`
-- glass and bottles: `random.glass`
-- wool: `dig.cloth`
-- tools and weapons: `dig.wood`, `note.hat`
-- armor: `armor.equip_leather`
-- food: `random.burp`; paper, maps, books: `item.book.page_turn`
-- buckets: `bucket.fill_water`
-
-Item classification is rule-based on the item id (`minecraft:iron_pickaxe` is a tool, `minecraft:glass_bottle` is a bottle, `minecraft:golden_apple` is food, and so on). Modded items follow the same rules, and anything unrecognised uses the generic `random.pop2`.
+- **Blocks** (all ~1,350 vanilla blocks) play their vanilla placement sound, so planks sound like wood, wool like cloth, copper like copper, amethyst like amethyst. The table is generated from Mojang's [bedrock-samples](https://github.com/Mojang/bedrock-samples) `blocks.json` by `scripts/gen_block_sounds.py`.
+- **Armor** plays the equip sound of its material (leather, chainmail, iron, gold, diamond, netherite, copper, elytra, wolf armor).
+- **Tools and weapons** sound like their material; bows, crossbows, tridents, maces, spears, shields, spyglasses and flint and steel have their own sounds.
+- **Buckets and bottles** use the matching fill sound (water, lava, powder snow, fish, potions, dragon's breath).
+- **Books, paper and maps** turn a page, **food** is eaten, **ingots, gems, string, bones, dust, seeds, eggs, snowballs, music discs** and other materials use the sound of what they are made of.
+- Anything else (including add-on items) gets a soft `random.pop2`.
 
 ## Installation
 
@@ -72,7 +67,7 @@ Sound levels follow the game's Master volume. If you set the game volume to zero
 - Requires the Windows x64 client build of LeviLamina; the Android and console versions are not supported.
 - Screens are detected by checking the current top screen name once per frame, so custom or modded screen names and screens that open and close faster than a frame may stay silent.
 - Typing sounds depend on the text field's input path; some OreUI fields and IME composition may be silent.
-- Inventory and chat sounds follow your client actions, so a request the server rejects can still play a sound; if an inventory request cannot be matched to the local item stack, the generic sound is used.
+- Inventory and chat sounds follow your client actions, so an action the server rejects can still play a sound. Items from add-ons that are not vanilla blocks get the generic sound.
 - Offhand sounds only cover explicit swap requests. Effect sounds track effect ids, so refreshing an effect's duration or amplifier is silent.
 - Sounds are played through the client's non-positional UI sound API and only vanilla sound names are used, so a resource pack that removes a sound makes it silent (after 8 failed attempts the mod stops trying that sound).
 

@@ -1,0 +1,16 @@
+# Sounds 作業メモ
+
+- 対象インスタンス: `%LOCALAPPDATA%\LeviLauncher\Instances\マイ1.26.60.05インスタンス\mods\Sounds`（差し替え前の DLL は `mod-backups\Sounds`）
+- 公開範囲: 未公開。予定は `github.com/sh-ayu/Sounds`、タグ `v1.0.0`、アセット `Sounds-client-windows-x64.zip`（`Sounds/` → `mods/Sounds/`）。
+- アイコン: `assets/icon.png`（420×420、PIL で生成したオリジナル）。
+- ブロック音の対応表: `src/core/BlockSoundTable.inc` は `scripts/gen_block_sounds.py` で Mojang/bedrock-samples の `resource_pack/blocks.json` と `resource_pack/sounds/sound_definitions.json` から生成。使う音名はすべて同じ `sound_definitions.json` に存在することを確認済み（156 種）。
+
+## 2026-11-28 アイテムごとの音（v1.0.0 未公開のまま修正）
+
+- 実機の指摘:「変わってない」「基本的に全てのアイテムの音を鳴らしてほしい」。
+- 変更: 取る・置くの判定を ItemStackRequest 照合からカーソルスロット（`mPlayerUIContainer` slot 0）の毎フレーム比較に変更。全アイテムに固有音（ブロックは配置音、それ以外は個別ルール）。ホットバー選択・捨てる・オフハンド・クイックムーブも同じアイテム音。
+- ビルド・テスト: `sounds_tests` 1197 checks, 0 failed。`Sounds.dll` ビルド成功。
+- 配置: 上記インスタンスへ配置し SHA-256 一致を確認（22:48 頃）。
+- 起動ログでの読み込み: 新ビルドでは未確認。
+- ゲーム内確認: 未実施。確認手順は README の機能表どおり（インベントリで木材・羊毛・鉄インゴット・ダイヤの防具などを取って置く、ホットバーをスクロール）。
+- 残り: チェストなどの開閉音がバニラの音と二重になるか、IME 入力で打鍵音が鳴るか。

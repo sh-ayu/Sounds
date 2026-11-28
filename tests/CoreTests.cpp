@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <initializer_list>
 #include <set>
 #include <string>
 #include <string_view>
@@ -481,8 +482,41 @@ void testVolumeMath() {
     CHECK(stone.has_value());
     if (wood && stone) CHECK(wood->name != stone->name);
 
-    // ItemDrop and slot events contain no item-specific sounds: drop is always random.pop.
-    auto drop = SoundPlanner{}.plan(UiEvent::ItemDrop, {0, "minecraft:diamond", 0}, 0);
+    // Every item uses its own sound: blocks their vanilla placement sound, other items a matching one.
+    for (auto event : {UiEvent::SlotPickup, UiEvent::SlotPlace, UiEvent::SlotQuickMove, UiEvent::ItemDrop}) {
+        struct Case {
+            char const* id;
+            char const* sound;
+        };
+        for (auto const& c : std::initializer_list<Case>{{"minecraft:diamond", "place.amethyst_block"},
+                                                         {"minecraft:oak_planks", "place.wood"},
+                                                         {"minecraft:oak_boat", "place.wood"},
+                                                         {"minecraft:white_wool", "place.cloth"},
+                                                         {"minecraft:sand", "place.sand"},
+                                                         {"minecraft:diamond_ore", "place.stone"},
+                                                         {"minecraft:iron_chestplate", "armor.equip_iron"},
+                                                         {"minecraft:golden_boots", "armor.equip_gold"},
+                                                         {"minecraft:water_bucket", "bucket.fill_water"},
+                                                         {"minecraft:potion", "bottle.fill"},
+                                                         {"minecraft:enchanted_book", "item.book.page_turn"},
+                                                         {"minecraft:cooked_beef", "random.eat"},
+                                                         {"minecraft:iron_ingot", "place.iron"},
+                                                         {"minecraft:string", "place.cloth"},
+                                                         {"minecraft:egg", "mob.chicken.plop"},
+                                                         {"example:unclassified", "random.pop2"}}) {
+            auto r = SoundPlanner{}.plan(event, {0, c.id, 0}, 0);
+            CHECK(r.has_value());
+            if (r && r->name != c.sound) {
+                ++gFailed;
+                std::printf("FAIL item sound %s for event %d = %s, expected %s\n", c.id, static_cast<int>(event),
+                            r->name.c_str(), c.sound);
+            }
+            ++gChecks;
+        }
+    }
+
+    // Without an item id the per-event fallback is used.
+    auto drop = SoundPlanner{}.plan(UiEvent::ItemDrop, {0, {}, 0}, 0);
     CHECK(drop.has_value());
     if (drop) CHECK_EQ(drop->name, std::string("random.pop"));
 }
