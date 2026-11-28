@@ -120,8 +120,8 @@ private:
 Mod instance;
 
 LL_TYPE_INSTANCE_HOOK(FrameHook, ll::memory::HookPriority::Normal, MinecraftGame, &MinecraftGame::$update, void) {
+    origin();
     try {
-        origin();
         instance.onFrame();
     } catch (...) {
     }
@@ -133,10 +133,7 @@ LL_TYPE_INSTANCE_HOOK(PacketHook, ll::memory::HookPriority::Normal, LoopbackPack
         observePacket(packet);
     } catch (...) {
     }
-    try {
-        origin(packet);
-    } catch (...) {
-    }
+    origin(packet);
 }
 
 LL_TYPE_INSTANCE_HOOK(QuickMoveHook, ll::memory::HookPriority::Normal, ContainerScreenController,
@@ -147,8 +144,8 @@ LL_TYPE_INSTANCE_HOOK(QuickMoveHook, ll::memory::HookPriority::Normal, Container
         if (index >= 0) item = itemId(_getItemStack(collection, index));
     } catch (...) {
     }
+    origin(amount, collection, index);
     try {
-        origin(amount, collection, index);
         if (!item.empty()) queueEvent(UiEvent::SlotQuickMove, std::move(item));
     } catch (...) {
     }
@@ -161,8 +158,8 @@ LL_TYPE_INSTANCE_HOOK(TextHook, ll::memory::HookPriority::Normal, TextEditContex
         if (mIsEnabled && !text.empty()) previous = mCurrentUtf8Text.get();
     } catch (...) {
     }
+    origin(text);
     try {
-        origin(text);
         if (previous && *previous != mCurrentUtf8Text.get()) queueEvent(UiEvent::KeyTyped);
     } catch (...) {
     }
@@ -171,14 +168,22 @@ LL_TYPE_INSTANCE_HOOK(TextHook, ll::memory::HookPriority::Normal, TextEditContex
 LL_TYPE_INSTANCE_HOOK(BackspaceHook, ll::memory::HookPriority::Normal, HIDControllerGameCoreDesktop,
                       &HIDControllerGameCoreDesktop::$onKeyDown, void, int keyCode,
                       Bedrock::Input::KeyboardEventProcessor::InputOrigin inputOrigin) {
+    constexpr int backspaceKey = 0x08;
+    constexpr int deleteKey = 0x2E;
+    bool observe = false;
+    std::size_t before = 0;
     try {
-        constexpr int backspaceKey = 0x08;
-        constexpr int deleteKey = 0x2E;
-        auto const& edit = mEditContext.get();
-        bool const observe = (keyCode == backspaceKey || keyCode == deleteKey) && edit.mIsEnabled;
-        auto const before = edit.mCurrentUtf8Text.get().size();
-        origin(keyCode, inputOrigin);
-        if (observe && edit.mCurrentUtf8Text.get().size() < before) queueEvent(UiEvent::Backspace);
+        if (keyCode == backspaceKey || keyCode == deleteKey) {
+            auto const& edit = mEditContext.get();
+            observe = edit.mIsEnabled;
+            if (observe) before = edit.mCurrentUtf8Text.get().size();
+        }
+    } catch (...) {
+        observe = false;
+    }
+    origin(keyCode, inputOrigin);
+    try {
+        if (observe && mEditContext.get().mCurrentUtf8Text.get().size() < before) queueEvent(UiEvent::Backspace);
     } catch (...) {
     }
 }
