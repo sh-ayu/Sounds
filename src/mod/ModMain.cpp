@@ -37,7 +37,9 @@ using Clock = std::chrono::steady_clock;
 using namespace std::chrono_literals;
 using namespace std::string_view_literals;
 
-enum class Screen { None, Inventory, Container, Chat };
+// VanillaSounded: containers whose block already plays an open/close sound in vanilla
+// (chests, ender chests, barrels, shulker boxes); Sounds stays quiet for them.
+enum class Screen { None, Inventory, Container, VanillaSounded, Chat };
 
 Screen classifyScreen(std::string_view name) {
     if (auto const dot = name.find_last_of('.'); dot != std::string_view::npos) name.remove_prefix(dot + 1);
@@ -45,9 +47,15 @@ Screen classifyScreen(std::string_view name) {
         return Screen::Inventory;
     }
     if (name == "chat_screen") return Screen::Chat;
-    constexpr std::array containers{
+    constexpr std::array vanillaSounded{
         "small_chest_screen"sv, "large_chest_screen"sv, "chest_screen"sv, "ender_chest_screen"sv,
-        "barrel_screen"sv, "shulker_box_screen"sv, "furnace_screen"sv, "blast_furnace_screen"sv,
+        "barrel_screen"sv, "shulker_box_screen"sv,
+    };
+    for (auto const container : vanillaSounded) {
+        if (name == container) return Screen::VanillaSounded;
+    }
+    constexpr std::array containers{
+        "furnace_screen"sv, "blast_furnace_screen"sv,
         "smoker_screen"sv, "hopper_screen"sv, "dispenser_screen"sv, "dropper_screen"sv,
         "brewing_stand_screen"sv, "beacon_screen"sv, "enchanting_screen"sv, "anvil_screen"sv,
         "smithing_table_screen"sv, "smithing_table_2_screen"sv, "loom_screen"sv, "grindstone_screen"sv, "cartography_screen"sv,
@@ -65,6 +73,7 @@ std::optional<UiEvent> screenEvent(Screen screen, bool opening) {
     case Screen::Inventory: return opening ? UiEvent::InventoryOpen : UiEvent::InventoryClose;
     case Screen::Container: return opening ? UiEvent::ContainerOpen : UiEvent::ContainerClose;
     case Screen::Chat: return opening ? UiEvent::ChatOpen : UiEvent::ChatClose;
+    case Screen::VanillaSounded:
     case Screen::None: return std::nullopt;
     }
     return std::nullopt;

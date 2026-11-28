@@ -503,6 +503,19 @@ void testVolumeMath() {
                                                          {"minecraft:iron_ingot", "place.iron"},
                                                          {"minecraft:string", "place.cloth"},
                                                          {"minecraft:egg", "mob.chicken.plop"},
+                                                         {"minecraft:fishing_rod", "place.wood"},
+                                                         {"minecraft:ender_pearl", "mob.endermen.portal"},
+                                                         {"minecraft:experience_bottle", "random.orb"},
+                                                         {"minecraft:wind_charge", "wind_charge.burst"},
+                                                         {"minecraft:shears", "mob.sheep.shear"},
+                                                         {"minecraft:chicken_spawn_egg", "random.pop"},
+                                                         {"minecraft:iron_golem_spawn_egg", "random.pop"},
+                                                         {"minecraft:rabbit_hide", "place.cloth"},
+                                                         {"minecraft:music_disc_lava_chicken", "place.stone"},
+                                                         {"minecraft:diamond_block", "place.iron"},
+                                                         {"minecraft:diamond_sword", "place.amethyst_block"},
+                                                         {"minecraft:diamond_helmet", "armor.equip_diamond"},
+                                                         {"minecraft:item.cake", "place.cloth"},
                                                          {"example:unclassified", "random.pop2"}}) {
             auto r = SoundPlanner{}.plan(event, {0, c.id, 0}, 0);
             CHECK(r.has_value());
@@ -639,7 +652,7 @@ void testKnownSoundNames() {
     }
 
     // The ones the task explicitly called out are present.
-    for (char const* expected : {"random.click", "random.pop", "random.orb", "random.chestopen", "random.chestclosed",
+    for (char const* expected : {"random.click", "random.pop", "random.orb",
                                  "random.levelup", "armor.equip_generic", "dig.wood", "dig.stone", "dig.gravel",
                                  "dig.grass", "dig.cloth", "random.glass", "bucket.fill_water", "item.book.page_turn"}) {
         ++gChecks;

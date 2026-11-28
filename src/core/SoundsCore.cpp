@@ -507,8 +507,9 @@ std::optional<SoundRequest> SoundPlanner::plan(UiEvent event, EventContext const
     }
     case UiEvent::InventoryOpen: profile = {"random.pop2", 0.30f, 1.00f}; break;
     case UiEvent::InventoryClose: profile = {"random.pop2", 0.30f, 0.90f}; break;
-    case UiEvent::ContainerOpen: profile = {"random.chestopen", 0.35f, 1.00f}; break;
-    case UiEvent::ContainerClose: profile = {"random.chestclosed", 0.35f, 1.00f}; break;
+    // Chests, barrels and shulker boxes already sound in vanilla; the mod only reports the others.
+    case UiEvent::ContainerOpen: profile = {"random.pop2", 0.30f, 1.10f}; break;
+    case UiEvent::ContainerClose: profile = {"random.pop2", 0.30f, 0.95f}; break;
     case UiEvent::SlotPickup:
         profile = fromItem(ctx.itemId, 1.08f).value_or(pickupProfileFor(kind));
         break;
@@ -552,8 +553,8 @@ std::array<std::string_view, 256> const& SoundPlanner::knownSoundNames(std::size
     // per-item sound. Trailing slots stay empty.
     static std::size_t n = 0;
     static std::array<std::string_view, 256> const names = [] {
-        std::set<std::string_view> all{"random.click", "random.pop", "random.pop2", "random.orb", "random.chestopen",
-                                       "random.chestclosed", "random.levelup", "note.chime"};
+        std::set<std::string_view> all{"random.click", "random.pop", "random.pop2", "random.orb",
+                                       "random.levelup", "note.chime"};
         for (int k = 0; k < static_cast<int>(ItemKind::Count); ++k) {
             all.insert(pickupProfileFor(static_cast<ItemKind>(k)).name);
             all.insert(placeProfileFor(static_cast<ItemKind>(k)).name);

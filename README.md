@@ -14,7 +14,7 @@ Each event has its own quiet vanilla sound, and every category can be turned off
 | --- | --- | --- |
 | Hotbar slot changed (scroll wheel or number keys) | Hotbar | The selected item's own sound (a click for an empty slot); pitch rises with the slot |
 | Inventory / player screen opened or closed | Screens | `random.pop2` |
-| Chest, barrel, shulker box, furnace, and other container screens | Screens | `random.chestopen` / `random.chestclosed` |
+| Furnace, crafting table, anvil, and other container screens | Screens | `random.pop2` (chests, ender chests, barrels and shulker boxes keep only their vanilla sound) |
 | Take an item onto the cursor, put it (or part of it) down, swap it | Inventory | The item's own sound (see below) |
 | Move a stack with shift-click or quick move | Inventory | The item's own sound |
 | Swap an item with the offhand | Inventory | The item's own sound |
@@ -24,7 +24,7 @@ Each event has its own quiet vanilla sound, and every category can be turned off
 | Type a character / backspace | Typing | `random.click`, a different pitch for each |
 | Status effect gained / lost | Effects | `random.levelup` / `note.chime` |
 
-The container list covers small and large chests, ender chests, barrels, shulker boxes, furnaces, blast furnaces, smokers, hoppers, dispensers and droppers, brewing stands, beacons, enchanting tables, anvils, smithing tables, looms, grindstones, cartography tables, stonecutters, crafters, horses, villagers and wandering traders, crafting tables, and data-driven container screens. Taking and placing items is detected by watching the item on your cursor, so it works in every container screen, including creative and crafting.
+The container list covers furnaces, blast furnaces, smokers, hoppers, dispensers and droppers, brewing stands, beacons, enchanting tables, anvils, smithing tables, looms, grindstones, cartography tables, stonecutters, crafters, horses, villagers and wandering traders, crafting tables, and data-driven container screens. Taking and placing items is detected by watching the item on your cursor, so it works in every container screen, including creative and crafting.
 
 Every item makes its own sound:
 
