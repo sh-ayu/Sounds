@@ -4,7 +4,7 @@
 
 ![Sounds](assets/icon.png)
 
-Sounds は、**Minecraft Bedrock Edition** に小さく控えめな効果音を足すクライアント側の LeviLamina MOD です。ホットバーの切り替え、アイテムの移動、チェストを開く、スタックを捨てる、チャットで文字を打つ——バニラでは無音の操作にそっと音が付きます。Java Edition の MOD [Sounds](https://github.com/IMB11/Sounds)（IMB11 さん）と [ExtraSounds](https://github.com/henkelmax/extra-sounds)（henkelmax さん）の考え方を Windows 向けに移植したファンメイドの MOD で、どちらからもコードや素材は流用していません。鳴らすのは**バニラ Bedrock のサウンドイベント**だけで、音声ファイルは一切同梱しません。すべて自分のクライアント上で動くので、シングルプレイはもちろん、どのサーバーでも使えます。
+Sounds は、**Minecraft Bedrock Edition** に小さく控えめな効果音を足すクライアント側の LeviLamina MOD です。ホットバーの切り替え、アイテムの移動、チェストを開く、スタックを捨てる、チャットで文字を打つ——バニラでは無音の操作にそっと音が付きます。Java Edition の MOD [Sounds](https://github.com/IMB11/Sounds)（IMB11 さん）と [ExtraSounds](https://modrinth.com/mod/extrasounds)の考え方を Windows 向けに移植したファンメイドの MOD で、どちらからもコードや素材は流用していません。鳴らすのは**バニラ Bedrock のサウンドイベント**だけで、音声ファイルは一切同梱しません。すべて自分のクライアント上で動くので、シングルプレイはもちろん、どのサーバーでも使えます。
 
 ## できること
 
@@ -98,4 +98,4 @@ xmake run sounds_tests
 
 ## クレジット・ライセンス
 
-非公式のファンメイド MOD です。Java Edition の [Sounds](https://github.com/IMB11/Sounds)（IMB11 さん）と [ExtraSounds](https://github.com/henkelmax/extra-sounds)（henkelmax さん）から着想を得ていますが、コードや素材は流用しておらず、どこからも音声を持ち込んでいません。再生するのはすべてバニラ Bedrock のサウンドイベントです。Sounds は [MIT License](LICENSE) で公開しています。
+非公式のファンメイド MOD です。Java Edition の [Sounds](https://github.com/IMB11/Sounds)（IMB11 さん）と [ExtraSounds](https://modrinth.com/mod/extrasounds)から着想を得ていますが、コードや素材は流用しておらず、どこからも音声を持ち込んでいません。再生するのはすべてバニラ Bedrock のサウンドイベントです。Sounds は [MIT License](LICENSE) で公開しています。

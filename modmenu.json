@@ -62,7 +62,7 @@
                 },
                 "description": {
                   "en_US": "Random pitch shift of up to +/- this amount so repeated sounds do not feel robotic. Clamped to 0-0.2.",
-                  "ja_JP": "同じ音が繰り返しても機械的に聞こえないよう、音程を±この値までずらします。0〜0.2 の範囲に補正されます。"
+                  "ja_JP": "同じ音が続いても機械的に聞こえないよう、音程を±この値までずらします。0〜0.2 の範囲に補正されます。"
                 },
                 "min": 0,
                 "max": 0.2,
@@ -99,7 +99,7 @@
                 "key": "hotbarPitchBySlot",
                 "label": {
                   "en_US": "Pitch rises with slot",
-                  "ja_JP": "スロットが右になると音程を上げる"
+                  "ja_JP": "右のスロットほど音程を上げる"
                 },
                 "description": {
                   "en_US": "Each hotbar slot is a little higher than the last, like a scale.",
@@ -171,7 +171,7 @@
           {
             "title": {
               "en_US": "Drops",
-              "ja_JP": "アイテムの捨て"
+              "ja_JP": "アイテムを捨てる"
             },
             "options": [
               {
@@ -238,7 +238,7 @@
                 },
                 "description": {
                   "en_US": "A soft click for each character and backspace in chat, signs, anvils, and books.",
-                  "ja_JP": "チャット・看板・金床・本などで、文字入力と後ろ消去ごとに小さなクリック音を鳴らします。"
+                  "ja_JP": "チャット・看板・金床・本などで、文字を打ったり消したりするたびに小さなクリック音を鳴らします。"
                 }
               },
               {

@@ -4,7 +4,7 @@
 
 ![Sounds](assets/icon.png)
 
-Sounds is a client-side LeviLamina mod for **Minecraft Bedrock Edition** that adds small, quiet feedback sounds to the parts of the game that have none: scrolling the hotbar, moving items around, opening a chest, dropping a stack, typing in chat. It is a fan-made Windows port of the idea behind the Java Edition mods [Sounds](https://github.com/IMB11/Sounds) by IMB11 and [ExtraSounds](https://github.com/henkelmax/extra-sounds) by henkelmax. No code or assets are copied from either mod, only **vanilla Bedrock sound events** are played, and no audio files are shipped. Everything runs on your own client, so it works on any server, single-player included.
+Sounds is a client-side LeviLamina mod for **Minecraft Bedrock Edition** that adds small, quiet feedback sounds to the parts of the game that have none: scrolling the hotbar, moving items around, opening a chest, dropping a stack, typing in chat. It is a fan-made Windows port of the idea behind the Java Edition mods [Sounds](https://github.com/IMB11/Sounds) by IMB11 and [ExtraSounds](https://modrinth.com/mod/extrasounds). No code or assets are copied from either mod, only **vanilla Bedrock sound events** are played, and no audio files are shipped. Everything runs on your own client, so it works on any server, single-player included.
 
 ## Features
 
@@ -98,4 +98,4 @@ The test binary prints `877 checks, 0 failed` when everything passes.
 
 ## Credits and license
 
-This is an unofficial fan mod. It is inspired by [Sounds](https://github.com/IMB11/Sounds) by IMB11 and [ExtraSounds](https://github.com/henkelmax/extra-sounds) by henkelmax for Java Edition, with no code or assets taken from them and no sounds added from anywhere else. All audio is played through vanilla Bedrock sound events. Sounds is released under the [MIT License](LICENSE).
+This is an unofficial fan mod. It is inspired by [Sounds](https://github.com/IMB11/Sounds) by IMB11 and [ExtraSounds](https://modrinth.com/mod/extrasounds) for Java Edition, with no code or assets taken from them and no sounds added from anywhere else. All audio is played through vanilla Bedrock sound events. Sounds is released under the [MIT License](LICENSE).
