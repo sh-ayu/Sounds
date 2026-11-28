@@ -43,4 +43,7 @@ target("sounds_tests")
     add_includedirs("src")
     add_files("src/core/*.cpp", "tests/CoreTests.cpp")
     add_packages("nlohmann_json")
+    if is_plat("windows") then
+        add_cxflags("/utf-8")
+    end
 target_end()
