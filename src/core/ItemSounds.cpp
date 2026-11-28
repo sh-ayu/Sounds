@@ -69,7 +69,7 @@ constexpr Rule kRules[] = {
     {Exact,  "spyglass",   "item.spyglass.use",     0.30f, 1.20f},
     {Exact,  "shears",     "mob.sheep.shear",       0.28f, 1.20f},
     {Exact,  "brush",      "brush.generic",         0.30f, 1.20f},
-    {Exact,  "fishing_rod", "place.wood",           0.28f, 1.35f},
+    {Exact,  "fishing_rod", "random.bow",           0.20f, 0.60f},  // the vanilla cast sound
     {Suffix, "_on_a_stick", "place.wood",           0.28f, 1.35f},
     {Exact,  "lodestone_compass", "lodestone_compass.link_compass_to_lodestone", 0.16f, 1.30f},
     {Suffix, "compass",    "place.copper",          0.24f, 1.40f},

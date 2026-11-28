@@ -503,7 +503,7 @@ void testVolumeMath() {
                                                          {"minecraft:iron_ingot", "place.iron"},
                                                          {"minecraft:string", "place.cloth"},
                                                          {"minecraft:egg", "mob.chicken.plop"},
-                                                         {"minecraft:fishing_rod", "place.wood"},
+                                                         {"minecraft:fishing_rod", "random.bow"},
                                                          {"minecraft:ender_pearl", "mob.endermen.portal"},
                                                          {"minecraft:experience_bottle", "random.orb"},
                                                          {"minecraft:wind_charge", "wind_charge.burst"},
