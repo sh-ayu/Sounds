@@ -1,7 +1,7 @@
 {
   "name": "Sounds",
   "entry": "Sounds.dll",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "native",
   "platform": "client",
   "description": "Adds subtle vanilla-sound feedback for hotbar changes, inventory, drops, chat, typing, and status effects."
