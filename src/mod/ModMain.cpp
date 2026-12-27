@@ -1,5 +1,7 @@
 #include "mod/Events.hpp"
 
+#include "mod/LLCompat.h"
+
 #include <ll/api/memory/Hook.h>
 #include <ll/api/mod/RegisterHelper.h>
 #include <ll/api/service/TargetedBedrock.h>
@@ -29,6 +31,8 @@
 #include <unordered_map>
 #include <utility>
 #include <vector>
+
+using llcompat::raw;
 
 namespace sounds::mod {
 namespace {
@@ -166,12 +170,12 @@ LL_TYPE_INSTANCE_HOOK(TextHook, ll::memory::HookPriority::Normal, TextEditContex
                       &TextEditContext::feedText, void, std::string_view text) {
     std::optional<std::string> previous;
     try {
-        if (mIsEnabled && !text.empty()) previous = mCurrentUtf8Text.get();
+        if (mIsEnabled && !text.empty()) previous = raw(mCurrentUtf8Text);
     } catch (...) {
     }
     origin(text);
     try {
-        if (previous && *previous != mCurrentUtf8Text.get()) queueEvent(UiEvent::KeyTyped);
+        if (previous && *previous != raw(mCurrentUtf8Text)) queueEvent(UiEvent::KeyTyped);
     } catch (...) {
     }
 }
@@ -185,16 +189,16 @@ LL_TYPE_INSTANCE_HOOK(BackspaceHook, ll::memory::HookPriority::Normal, HIDContro
     std::size_t before = 0;
     try {
         if (keyCode == backspaceKey || keyCode == deleteKey) {
-            auto const& edit = mEditContext.get();
+            auto const& edit = raw(mEditContext);
             observe = edit.mIsEnabled;
-            if (observe) before = edit.mCurrentUtf8Text.get().size();
+            if (observe) before = raw(edit.mCurrentUtf8Text).size();
         }
     } catch (...) {
         observe = false;
     }
     origin(keyCode, inputOrigin);
     try {
-        if (observe && mEditContext.get().mCurrentUtf8Text.get().size() < before) queueEvent(UiEvent::Backspace);
+        if (observe && raw(raw(mEditContext).mCurrentUtf8Text).size() < before) queueEvent(UiEvent::Backspace);
     } catch (...) {
     }
 }
@@ -354,7 +358,7 @@ void Mod::onFrame() {
     for (auto const& effect : local->getAllEffects()) effects.insert(effect.mId);
 
     // The item held on the mouse cursor in any container screen (PlayerUISlot::CursorSelected).
-    auto const& cursorStack = local->mPlayerUIContainer->getItem(0);
+    auto const& cursorStack = raw(local->mPlayerUIContainer).getItem(0);
     std::string cursorItem = itemId(cursorStack);
     int const cursorCount = cursorItem.empty() ? 0 : static_cast<int>(cursorStack.mCount);
     std::string const previousCursorItem = std::exchange(mLastCursorItem, cursorItem);
